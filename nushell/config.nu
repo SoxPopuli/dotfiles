@@ -1076,7 +1076,12 @@ $env.PATH ++= [
     # flutter SDK
     $"($home)/flutter/bin"
 ]
-$env.PATH = $env.PATH | uniq
+let paths = $env.PATH 
+  | uniq
+  | group-by { path exists }
+
+$env.PATH = $paths | get -o true | default []
+$env.PATH_MISSING = $paths | get -o false | default []
 
 # Fix for java swing apps
 $env._JAVA_AWT_WM_NONREPARENTING = 1
