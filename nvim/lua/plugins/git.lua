@@ -23,34 +23,34 @@ return {
     },
     cmd = 'Neogit',
     keys = {
-      {
-        '<leader>ga',
-        function()
-          require('lua.plugins.git').open({ kind = 'split_above_all' })
-        end,
-        desc = 'Open Neogit above all',
-      },
-      {
-        '<leader>gf',
-        function()
-          require('lua.plugins.git').open({ kind = 'floating' })
-        end,
-        desc = 'Open Neogit floating',
-      },
-      {
-        '<leader>gt',
-        function()
-          require('lua.plugins.git').open({ kind = 'tab' })
-        end,
-        desc = 'Open Neogit in new tab',
-      },
-      {
-        '<leader>gl',
-        function()
-          require('lua.plugins.git').open({ kind = 'vsplit' })
-        end,
-        desc = 'Open Neogit in vsplit',
-      },
+      -- {
+      --   '<leader>ga',
+      --   function()
+      --     require('lua.plugins.git').open({ kind = 'split_above_all' })
+      --   end,
+      --   desc = 'Open Neogit above all',
+      -- },
+      -- {
+      --   '<leader>gf',
+      --   function()
+      --     require('lua.plugins.git').open({ kind = 'floating' })
+      --   end,
+      --   desc = 'Open Neogit floating',
+      -- },
+      -- {
+      --   '<leader>gt',
+      --   function()
+      --     require('lua.plugins.git').open({ kind = 'tab' })
+      --   end,
+      --   desc = 'Open Neogit in new tab',
+      -- },
+      -- {
+      --   '<leader>gl',
+      --   function()
+      --     require('lua.plugins.git').open({ kind = 'vsplit' })
+      --   end,
+      --   desc = 'Open Neogit in vsplit',
+      -- },
     },
 
     opts = {
@@ -77,6 +77,34 @@ return {
     cmd = 'Neojj',
     keys = {
       { '<leader>gg', '<cmd>Neojj<cr>', desc = 'Show Neojj UI' },
+      {
+        '<leader>ga',
+        function()
+          require('neojj').open({ kind = 'split_above_all' })
+        end,
+        desc = 'Open Neojj above all',
+      },
+      {
+        '<leader>gf',
+        function()
+          require('neojj').open({ kind = 'floating' })
+        end,
+        desc = 'Open Neojj floating',
+      },
+      {
+        '<leader>gt',
+        function()
+          require('neojj').open({ kind = 'tab' })
+        end,
+        desc = 'Open Neojj in new tab',
+      },
+      {
+        '<leader>gl',
+        function()
+          require('neojj').open({ kind = 'vsplit' })
+        end,
+        desc = 'Open Neojj in vsplit',
+      },
     },
   },
 }
