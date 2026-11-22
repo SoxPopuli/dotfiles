@@ -12,21 +12,24 @@ vim.keymap.set('n', '<leader>h', function()
 end, { desc = 'Toggle Inlay Hints' })
 
 local function setup_keys()
+  local function make_jump_opts(count, severity)
+    local sev = severity or { min = vim.diagnostic.severity.HINT }
+    return {
+      count = count,
+      severity = sev,
+      pos = vim.api.nvim_win_get_cursor(0)
+    }
+  end
+
   -- Global mappings.
   -- See `:help vim.diagnostic.*` for documentation on any of the below functions
   vim.keymap.set('n', '<space>e', vim.diagnostic.open_float, { desc = 'Open diagnostic window' })
-  vim.keymap.set('n', '[d', function()
-    vim.diagnostic.jump({ count = 1 })
-  end, { desc = 'Previous diagnostic' })
-  vim.keymap.set('n', ']d', function()
-    vim.diagnostic.jump({ count = -1 })
-  end, { desc = 'Next diagnostic' })
 
   vim.keymap.set('n', '[e', function()
-    vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR })
+    vim.diagnostic.jump(make_jump_opts(-1, vim.diagnostic.severity.ERROR))
   end, { desc = 'Previous error' })
   vim.keymap.set('n', ']e', function()
-    vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR })
+    vim.diagnostic.jump(make_jump_opts(1, vim.diagnostic.severity.ERROR))
   end, { desc = 'Next error' })
 
   vim.keymap.set('n', '<leader>q', function()
@@ -59,7 +62,7 @@ end
 -- TODO: remove if this gets fixed on stable?
 local version = vim.version()
 if version.major == 0 and version.minor >= 13 then
-    M.disable_inlay_hint_on_insert()
+  M.disable_inlay_hint_on_insert()
 end
 
 ---@param _ number
