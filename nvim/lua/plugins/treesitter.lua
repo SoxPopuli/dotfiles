@@ -119,6 +119,7 @@ return {
         'ocaml',
         'ocaml_interface',
         'ocamllex',
+        'purescript',
         'python',
         'regex',
         'rescript',
