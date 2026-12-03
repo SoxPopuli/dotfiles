@@ -81,3 +81,7 @@ jj log -r $start..$end --no-graph -T '"- " ++ committer.timestamp().format("%Y-%
     "$@",
 ]
 doc = "Get list of changes from $1 to $2"
+
+[aliases.stat]
+definition = ["show", "--stat"]
+doc = "Shorthand for jj show --stat"
